@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Alumni UNIKU</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #ffffff;
+            color: #263746;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .gallery {
+            max-width: 950px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 100px 260px 120px 1fr;
+            grid-template-rows: 260px 110px;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s, filter 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.04);
+            filter: brightness(1.05);
+        }
+
+        .photo-left {
+            grid-column: 1;
+            grid-row: 1;
+            height: 130px !important;
+            align-self: end;
+        }
+
+        .photo-main {
+            grid-column: 2;
+            grid-row: 1;
+            height: 260px !important;
+        }
+
+        .photo-right {
+            grid-column: 3;
+            grid-row: 1;
+            height: 130px !important;
+        }
+
+        .description {
+            grid-column: 4;
+            grid-row: 1;
+            padding: 15px;
+        }
+
+        .description h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .description p {
+            color: #777;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .stars {
+            color: #d6ad38;
+            margin-bottom: 10px;
+        }
+
+        .photo-bottom {
+            grid-row: 2;
+            height: 110px !important;
+        }
+
+        .photo-bottom.one {
+            grid-column: 1;
+        }
+
+        .photo-bottom.two {
+            grid-column: 2;
+        }
+
+        .photo-bottom.three {
+            grid-column: 3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 80vw;
+            max-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 700px) {
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+            }
+
+            .photo-left,
+            .photo-main,
+            .photo-right,
+            .description,
+            .photo-bottom {
+                grid-column: auto;
+                grid-row: auto;
+                height: 180px !important;
+            }
+
+            .description {
+                height: auto !important;
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Our Gallery Alumni Is Here!</h1>
+    <p class="subtitle">Alumni Universitas Kuningan</p>
+
+    <div class="gallery">
+
+        <img src="images/CONTOH 1.jpg"
+             alt="Alumni 1" class="photo-left">
+
+        <img src="images/CONTOH 2.jpg"
+             alt="Alumni 2" class="photo-main">
+
+        <img src="images/CONTOH 3.jpg"
+             alt="Alumni 3" class="photo-right">
+
+        <div class="description">
+            <h2>Our Alumni Stories</h2>
+            <div class="stars">★★★★★</div>
+            <p>
+                Setiap alumni memiliki cerita, pengalaman,
+                dan perjalanan yang berbeda. Galeri ini
+                menjadi tempat untuk mengenang kebersamaan
+                selama menempuh pendidikan di Universitas Kuningan.
+            </p>
+            <strong>Alumni Universitas Kuningan</strong>
+        </div>
+
+        <img src="images/CONTOH 4.jpg"
+             alt="Alumni 4" class="photo-bottom one">
+        <img src="images/CONTOH 5.jpg"
+             alt="Alumni 5" class="photo-bottom two">
+        <img src="images/CONTOH 6.jpg"
+             alt="Alumni 6" class="photo-bottom three">
+
+    </div>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <img id="modalImage" src="" alt="Foto Alumni">
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="Tugas.js"></script>
+
+</body>
+</html>
